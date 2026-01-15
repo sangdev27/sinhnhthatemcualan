@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nhập mật khẩu 💖</title>
+    <title>Nhập mật khẩu</title>
 
     <style>
+        /* ===== Reset & Mobile tối ưu ===== */
         * {
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
@@ -21,68 +22,71 @@
             height: 100vh;
         }
 
+        /* ===== Khung chính ===== */
         .container {
-            background: white;
             width: 92vw;
             max-width: 360px;
+            background: #ffffff;
             padding: 24px;
             border-radius: 24px;
             text-align: center;
-            box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
         }
 
-        h3 {
+        .title {
             font-size: 22px;
+            font-weight: 600;
             color: #ff6fa5;
             margin-bottom: 6px;
         }
 
-        .hint {
+        .subtitle {
             font-size: 14px;
-            color: #999;
-            margin-bottom: 14px;
+            color: #888;
+            margin-bottom: 16px;
         }
 
+        /* ===== Màn hình hiển thị mật khẩu ===== */
         .display {
             height: 56px;
             border-radius: 16px;
-            background: #f7f7f7;
+            background: #f5f5f5;
             margin-bottom: 20px;
             font-size: 26px;
             letter-spacing: 12px;
             line-height: 56px;
         }
 
-        .buttons {
+        /* ===== Bàn phím số ===== */
+        .keypad {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 14px;
         }
 
-        button {
+        .keypad button {
             height: 64px;
             font-size: 22px;
-            border-radius: 18px;
+            font-weight: 600;
             border: none;
+            border-radius: 18px;
             background: #ffe4f0;
             box-shadow: 0 6px 0 #ffb6d5;
-            font-weight: 600;
+            cursor: pointer;
         }
 
-        button:active {
+        .keypad button:active {
             transform: translateY(4px);
             box-shadow: 0 2px 0 #ffb6d5;
         }
 
-        .delete {
+        .keypad .delete {
             background: #ff9aa2;
             box-shadow: 0 6px 0 #ff6f7d;
-            color: white;
+            color: #fff;
         }
 
-        .ok {
-            grid-column: span 3;
-            height: 70px;
+        .keypad .ok {
             background: #8fd3f4;
             box-shadow: 0 6px 0 #5bbce6;
             font-size: 24px;
@@ -93,12 +97,12 @@
 <body>
 
 <div class="container">
-    <h3>🔐 Nhập mật khẩu</h3>
-    <div class="hint">Bấm số bên dưới nha 💕</div>
+    <div class="title">🔐 Nhập mật khẩu</div>
+    <div class="subtitle">Vui lòng nhập mã số</div>
 
-    <div class="display" id="display"></div>
+    <div id="display" class="display"></div>
 
-    <div class="buttons">
+    <div class="keypad">
         <button onclick="addNumber(1)">1</button>
         <button onclick="addNumber(2)">2</button>
         <button onclick="addNumber(3)">3</button>
@@ -112,19 +116,23 @@
         <button onclick="addNumber(9)">9</button>
 
         <button class="delete" onclick="deleteNumber()">⌫</button>
-        <button class="ok" onclick="checkPassword()">OK 💖</button>
+        <button onclick="addNumber(0)">0</button>
+        <button class="ok" onclick="checkPassword()">OK</button>
     </div>
 </div>
 
 <script>
-    const correctPassword = "1234";
+    /* ===== Cấu hình ===== */
+    const CORRECT_PASSWORD = "1234"; // đổi mật khẩu tại đây
+    const MAX_LENGTH = 6;
+
     let input = "";
 
-    function addNumber(num) {
-        if (input.length < 6) {
-            input += num;
-            updateDisplay();
-        }
+    /* ===== Xử lý nhập số ===== */
+    function addNumber(number) {
+        if (input.length >= MAX_LENGTH) return;
+        input += number;
+        updateDisplay();
     }
 
     function deleteNumber() {
@@ -133,15 +141,15 @@
     }
 
     function updateDisplay() {
-        document.getElementById("display").innerText =
-            "💗".repeat(input.length);
+        document.getElementById("display").textContent =
+            "●".repeat(input.length);
     }
 
     function checkPassword() {
-        if (input === correctPassword) {
+        if (input === CORRECT_PASSWORD) {
             window.location.href = "index1.html";
         } else {
-            alert("Sai rồi nha 💔 thử lại nè!");
+            alert("Mật khẩu không đúng. Vui lòng thử lại.");
             input = "";
             updateDisplay();
         }
